@@ -6,8 +6,22 @@ module.exports = {
       animation: {
         "loop-scroll": "loop-scroll 70s linear infinite",
         "loop-scroll-rev": "loop-scroll-rev 70s linear infinite",
+        rise: "rise .6s cubic-bezier(.22,1,.36,1) both",
+        "slide-in": "slide-in .38s cubic-bezier(.22,1,.36,1) both",
+        "slide-out": "slide-out .22s ease-in both",
       },
       keyframes: {
+        rise: {
+          from: { opacity: "0", transform: "translateY(14px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "slide-in": {
+          from: { opacity: "0", transform: "translateX(2.5rem)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "slide-out": {
+          to: { opacity: "0", transform: "translateX(2.5rem)" },
+        },
         "loop-scroll": {
           from: { transform: "translateX(50%)" },
           to: { transform: "translateX(-50%)" },
@@ -29,6 +43,8 @@ module.exports = {
       fontFamily: {
         display: ["Poppins", "sans-serif"],
         body: ["Inter", "sans-serif"],
+        news: ['"Playfair Display"', "Georgia", "serif"],
+        "body-serif": ['"Source Serif 4"', "Georgia", "serif"],
       },
     },
   },

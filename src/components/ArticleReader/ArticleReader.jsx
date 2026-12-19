@@ -16,6 +16,15 @@ const previewParagraphs = (content = "") =>
 const ArticleReader = ({ news, date, canSave, isFav, onToggleSave, onClose }) => {
   const dialogRef = useRef(null);
   const [imageFailed, setImageFailed] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef(null);
+
+  // play the slide-out before actually closing
+  const close = () => {
+    if (closeTimer.current) return;
+    setClosing(true);
+    closeTimer.current = setTimeout(onClose, 220);
+  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -23,6 +32,7 @@ const ArticleReader = ({ news, date, canSave, isFav, onToggleSave, onClose }) =>
     if (!dialog.open) dialog.showModal();
     document.body.style.overflow = "hidden";
     return () => {
+      clearTimeout(closeTimer.current);
       document.body.style.overflow = overflow;
       dialog.close();
     };
@@ -40,17 +50,20 @@ const ArticleReader = ({ news, date, canSave, isFav, onToggleSave, onClose }) =>
     <dialog
       ref={dialogRef}
       aria-labelledby="reader-title"
+      data-closing={closing || undefined}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        close();
       }}
       // a click on the dimmed backdrop lands on the dialog element itself
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-0 ml-auto h-[100dvh] max-h-none w-full max-w-full bg-white p-0 text-ink backdrop:bg-ink/60 backdrop:backdrop-blur-sm sm:max-w-2xl sm:shadow-lift"
+      onClick={(e) => e.target === e.currentTarget && close()}
+      className={`m-0 ml-auto h-[100dvh] max-h-none w-full max-w-full bg-paper p-0 text-ink backdrop:bg-ink/60 backdrop:backdrop-blur-sm sm:max-w-2xl sm:shadow-lift ${
+        closing ? "motion-safe:animate-slide-out" : "motion-safe:animate-slide-in"
+      }`}
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-3 border-b border-ink/5 px-4 py-3 sm:px-8">
-          <button type="button" onClick={onClose} className="btn-secondary" autoFocus>
+          <button type="button" onClick={close} className="btn-secondary" autoFocus>
             <FontAwesomeIcon icon={faXmark} /> Close
           </button>
           {canSave && (
@@ -70,30 +83,36 @@ const ArticleReader = ({ news, date, canSave, isFav, onToggleSave, onClose }) =>
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain">
           <article className="mx-auto max-w-xl break-words px-5 py-8 sm:px-8">
-            <p className="eyebrow">{news.source.name}</p>
-            <h2 id="reader-title" className="mt-3 text-2xl font-semibold leading-tight sm:text-3xl">
+            <p className="eyebrow border-b-4 border-double border-ink/80 pb-3 text-center">
+              {news.source.name}
+            </p>
+            <h2 id="reader-title" className="mt-6 text-center font-news text-3xl font-black leading-[1.15] sm:text-4xl">
               {news.title}
             </h2>
-            <time className="mt-3 block text-xs text-ink/45">{date}</time>
+            <time className="mt-4 block border-y border-ink/20 py-2 text-center text-xs italic text-ink/50">{date}</time>
             {news.image && !imageFailed && (
               <img
-                className="mt-6 w-full rounded-2xl object-cover"
+                className="mt-6 w-full object-cover"
                 src={news.image}
                 alt=""
                 onError={() => setImageFailed(true)}
               />
             )}
             {!repeatsSummary && (
-              <p className="mt-6 text-lg font-medium leading-relaxed">
+              <p className="mt-6 font-body-serif text-xl italic leading-relaxed">
                 {news.description}
               </p>
             )}
             {paragraphs.map((text, index) => (
-              <p key={index} className="mt-4 text-base leading-8 text-ink/80">
+              <p key={index} className={`mt-4 font-body-serif text-lg leading-8 text-ink/85 ${
+                index === 0
+                  ? "first-letter:float-left first-letter:mr-2 first-letter:font-news first-letter:text-6xl first-letter:font-black first-letter:leading-[0.85]"
+                  : ""
+              }`}>
                 {text}
               </p>
             ))}
-            <div className="mt-8 rounded-2xl bg-paper p-5 text-center">
+            <div className="mt-8 border-y border-ink/20 py-6 text-center">
               <p className="text-sm text-ink/60">
                 This is a preview. The full story is on {news.source.name}.
               </p>

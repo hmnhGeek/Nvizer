@@ -31,8 +31,8 @@ const HomeHeadlines = () => {
   if (data.data.articles.length === 0) return null;
   return (
     <section className="page">
-      <SectionTitle eyebrow="Top stories" title="General headlines" />
-      <NewsGrid articles={data.data.articles} featureFirst />
+      <SectionTitle eyebrow="Front page" title="The Nvizer Daily" />
+      <NewsGrid articles={data.data.articles} />
     </section>
   );
 };

@@ -34,7 +34,7 @@ function SecondaryHeader(props) {
 
   // one swipeable row on small screens, centred when it fits
   return (
-    <nav aria-label="Categories" className="border-b border-ink/5 bg-white/60">
+    <nav aria-label="Categories" className="border-b border-ink/20">
       <div ref={rowRef} className="page overflow-x-auto py-3 [scrollbar-width:none]">
         <div className="mx-auto flex w-max gap-2">
           {categories.map((category) => (
@@ -42,10 +42,10 @@ function SecondaryHeader(props) {
               key={category}
               to={`/top-headlines/${category}`}
               className={({ isActive }) =>
-                `rounded-full px-4 py-1.5 text-sm font-medium capitalize transition ${
+                `border-b-2 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] transition ${
                   isActive
-                    ? "bg-ink text-white"
-                    : "text-ink/60 hover:bg-ink/5 hover:text-ink"
+                    ? "border-ink text-ink"
+                    : "border-transparent text-ink/50 hover:text-ink"
                 }`
               }
             >
