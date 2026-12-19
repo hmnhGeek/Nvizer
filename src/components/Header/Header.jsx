@@ -60,6 +60,14 @@ function Header(props) {
             Saved Articles
           </NavLink>
         )}
+        <NavLink
+          to="/about"
+          className={({ isActive }) =>
+            `nav-link ${isActive ? "!text-primary" : ""}`
+          }
+        >
+          About
+        </NavLink>
         {/* <NavLink
           to="/weather"
           className={({ isActive }) =>
@@ -162,6 +170,17 @@ function Header(props) {
               Saved Articles
             </NavLink>
           )}
+          <NavLink
+            to="/about"
+            onClick={() => setHamMenu("hidden")}
+            className={({ isActive }) =>
+              `font-medium m-3 p-3 ${
+                isActive ? "text-primary" : ""
+              } hover:bg-gray-50 block rounded-lg`
+            }
+          >
+            About
+          </NavLink>
           {/* <a
             href="#"
             className="font-medium m-3 p-3 hover:bg-gray-50 block rounded-lg"

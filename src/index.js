@@ -26,6 +26,7 @@ import TokenExpirationChecker from "./components/TokenExpirationChecker/TokenExp
 import { ReduxProvider } from "./redux/ReduxProvider";
 import SavedArticles from "./pages/SavedArticles";
 import SignupPage from "./pages/SignupPage";
+import AboutPage from "./pages/AboutPage";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 const router = createBrowserRouter(
@@ -43,6 +44,7 @@ const router = createBrowserRouter(
         <Route path="science" element={<ScienceHeadlines />} />
         <Route path="health" element={<HealthHeadlines />} />
       </Route>
+      <Route path="about" element={<AboutPage />} />
       <Route path="login" element={<LoginPage />} />
       <Route path="signup" element={<SignupPage />} />
       <Route path="favourites" element={<SavedArticles />} />
