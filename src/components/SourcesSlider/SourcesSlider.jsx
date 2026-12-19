@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import AnimatedBanner from "./AnimatedBanner";
-import Api from "../../Api/Api";
-import { conf } from "../../conf/conf";
+import authApi from "../../Api/authApi";
 
 const SourcesSlider = (props) => {
   const [sources, setSources] = useState([]);
@@ -22,7 +21,8 @@ const SourcesSlider = (props) => {
   }
 
   useEffect(() => {
-    Api(`/top-headlines?category=general&lang=en&apikey=${conf.apiKey}`, "get")
+    authApi
+      .get("/news/top_headlines", { params: { category: "general" } })
       .then((response) => {
         let articles = response.data.articles;
         setSrc((c) => [
