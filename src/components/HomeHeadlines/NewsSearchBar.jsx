@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Api from "../../Api/Api";
-import { conf } from "../../conf/conf";
+import authApi from "../../Api/authApi";
 import toast, { Toaster } from "react-hot-toast";
 
 const NewsSearchBar = (props) => {
@@ -17,7 +16,8 @@ const NewsSearchBar = (props) => {
 
     if (searchValue.trim() !== "") {
       toast.promise(
-        Api(`/search?q=${searchValue}&apikey=${conf.apiKey}`)
+        authApi
+          .get("/news/search", { params: { q: searchValue } })
           .then((response) => {
             if (response.data.articles.length === 0) {
               throw new Error("No results found");

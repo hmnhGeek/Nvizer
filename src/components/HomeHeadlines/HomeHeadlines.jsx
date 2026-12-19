@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from "react";
-import Api from "../../Api/Api";
-import { conf } from "../../conf/conf";
+import authApi from "../../Api/authApi";
 import Carousel from "./Carousel";
 import MobileDisplay from "./MobileDisplay";
 import { useQuery } from "react-query";
 import Spinner from "../Spinner/Spinner";
 
 const fetchHomeHeadlines = async () => {
-  return await Api(
-    `/top-headlines?category=general&lang=en&apikey=${conf.apiKey}`,
-    "get"
-  );
+  return await authApi.get("/news/top_headlines", {
+    params: { category: "general" },
+  });
 };
 
 const HomeHeadlines = () => {
@@ -24,6 +22,12 @@ const HomeHeadlines = () => {
   );
 
   if (isLoading) return <Spinner />;
+  if (isError || !data)
+    return (
+      <p className="text-center m-8">
+        News could not be loaded right now. Please try again later.
+      </p>
+    );
   if (data.data.articles.length === 0) return null;
   return (
     <div
