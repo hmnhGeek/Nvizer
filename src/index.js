@@ -26,6 +26,7 @@ import TokenExpirationChecker from "./components/TokenExpirationChecker/TokenExp
 import { ReduxProvider } from "./redux/ReduxProvider";
 import SavedArticles from "./pages/SavedArticles";
 import SignupPage from "./pages/SignupPage";
+import AboutPage from "./pages/AboutPage";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 const router = createBrowserRouter(
@@ -43,6 +44,7 @@ const router = createBrowserRouter(
         <Route path="science" element={<ScienceHeadlines />} />
         <Route path="health" element={<HealthHeadlines />} />
       </Route>
+      <Route path="about" element={<AboutPage />} />
       <Route path="login" element={<LoginPage />} />
       <Route path="signup" element={<SignupPage />} />
       <Route path="favourites" element={<SavedArticles />} />
@@ -54,7 +56,7 @@ const queryClient = new QueryClient();
 
 root.render(
   <React.StrictMode>
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-orange-50 to-transparent">
+    <div className="min-h-screen bg-gradient-to-b from-white to-paper">
       <ReduxProvider>
         <TokenExpirationChecker minutes={1} />
         <QueryClientProvider client={queryClient}>

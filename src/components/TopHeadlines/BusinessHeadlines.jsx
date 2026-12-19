@@ -2,7 +2,7 @@ import React from "react";
 import Template from "./Template";
 
 const BusinessHeadlines = () => {
-  return <Template title={"BUSINESS HEADLINES"} category={"business"} />;
+  return <Template title={"Business headlines"} category={"business"} />;
 };
 
 export default BusinessHeadlines;

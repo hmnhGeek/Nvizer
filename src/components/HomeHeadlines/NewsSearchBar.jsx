@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import authApi from "../../Api/authApi";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const NewsSearchBar = (props) => {
   const [searchValue, setSearchValue] = useState("");
@@ -54,38 +56,20 @@ const NewsSearchBar = (props) => {
   ]);
 
   return (
-    <>
-      <div className="flex relative bg-transparent p-2 rounded border-2 justify-center items-center border-gray-400">
-        <input
-          type="text"
-          className="ml-2 bg-transparent w-full focus:outline-none"
-          placeholder="Search for news..."
-          value={searchValue}
-          onChange={(e) => setSearchValue(e.target.value)}
-        />
-        <button
-          onClick={beginSearch}
-          className="flex gap-2 items-center border border-gray-600 px-3 py-2 rounded-lg hover:border-gray-800 bg-gray-600 text-white"
-        >
-          <svg
-            className="h-5 w-5 absolute left-0 ml-2"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="size-6"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
-            />
-          </svg>
-          Search
-        </button>
-      </div>
-    </>
+    <div className="flex items-center gap-2 rounded-full border border-ink/10 bg-white p-1.5 pl-5 shadow-card transition focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
+      <FontAwesomeIcon className="text-ink/40" icon={faMagnifyingGlass} />
+      <input
+        type="text"
+        aria-label="Search for news"
+        className="w-full min-w-0 bg-transparent py-2 text-sm focus:outline-none sm:text-base"
+        placeholder="Search for news..."
+        value={searchValue}
+        onChange={(e) => setSearchValue(e.target.value)}
+      />
+      <button onClick={beginSearch} className="btn-primary">
+        Search
+      </button>
+    </div>
   );
 };
 

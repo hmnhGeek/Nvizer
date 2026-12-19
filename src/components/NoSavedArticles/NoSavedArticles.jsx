@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import nothing from "../../images/nothing.png";
+import illustration from "../../images/empty-saved.svg";
+import SectionTitle from "../NewsGrid/SectionTitle";
 
 const NoSavedArticles = () => {
   const navigate = useNavigate();
@@ -10,32 +11,21 @@ const NoSavedArticles = () => {
   };
 
   return (
-    <div className="flex items-center justify-center h-[calc(100vh-74px)]">
-      <div className="relative flex flex-col m-6 space-y-8 bg-white shadow-2xl rounded-2xl">
-        <div className="relative">
-          <img
-            src={nothing}
-            alt="No Favourites"
-            className="w-full h-48 md:h-64 rounded-t-2xl object-cover"
-          />
-        </div>
-        <div className="flex flex-col justify-center p-8 md:p-14 text-center">
-          <span className="mb-3 text-4xl font-bold">No Favourites Yet</span>
-          <span className="font-light text-gray-400 mb-4">
-            You have not added any articles to your favourites yet.
-          </span>
-          <p className="font-light text-gray-400 mb-8">
-            Start exploring and add some articles to your favourites!
+    <section className="page">
+      <SectionTitle eyebrow="Your library" title="Saved articles" />
+      <div className="panel mx-auto flex w-full max-w-md flex-col overflow-hidden sm:mt-4">
+        <img src={illustration} alt="" className="aspect-[2/1] w-full object-cover" />
+        <div className="p-6 text-center sm:p-10">
+          <h2 className="text-2xl font-semibold">Nothing saved yet</h2>
+          <p className="mb-8 mt-3 text-sm text-ink/60">
+            Tap the star on any story to keep it here.
           </p>
-          <button
-            onClick={goToHomePage}
-            className="w-full bg-black text-white p-2 rounded-lg mb-6 hover:bg-white hover:text-black hover:border hover:border-gray-300"
-          >
+          <button onClick={goToHomePage} className="btn-primary w-full py-3">
             Explore News!
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

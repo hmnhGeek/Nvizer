@@ -1,11 +1,11 @@
 /* ./src/Header.css */
 .dropdown-profile {
   position: absolute;
-  top: 3rem; /* Adjusted top position */
-  right: 1.5rem;
+  top: 3.5rem;
+  right: 0;
   width: 160px;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: 14px;
   background-color: white;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Darker shadow around all borders */
   transition: opacity 0.3s ease, transform 0.3s ease;

@@ -151,3 +151,8 @@ To use the Carousel component, simply pass an array of news articles as props. E
 ## Customization
 
 You can customize the scrolling behavior and appearance of the Carousel component by adjusting the scroll speed, interval, and CSS styles according to your requirements.
+
+
+## Demo mode (local only)
+
+`npm run demo` starts the app on http://localhost:3001 with made-up data from `demo/`. It needs no API key or database and uses none of the news quota. Any well-formed email and password logs you in, and saved articles are cleared when you stop it.

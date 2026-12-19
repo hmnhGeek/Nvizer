@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import "./Header.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser } from "@fortawesome/free-regular-svg-icons";
@@ -11,6 +12,10 @@ const ProfileDropdown = () => {
   const email = useSelector((state) => state.auth.username);
   const token = useSelector((state) => state.auth.token);
   const dispatch = useDispatch();
+  const { pathname } = useLocation();
+
+  // close the menu when the page changes
+  useEffect(() => setIsOpen(false), [pathname]);
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -20,11 +25,12 @@ const ProfileDropdown = () => {
     <div className="relative">
       <button
         onClick={toggleDropdown}
-        className="flex items-center p-2 bg-white rounded-full focus:outline-none"
+        aria-expanded={isOpen}
+        className="btn-secondary max-w-[11rem] lg:max-w-xs"
       >
         {/* Profile Icon or Avatar can be placed here */}
-        <FontAwesomeIcon icon={faUser} onClick={toggleDropdown} /> &nbsp;{" "}
-        {email}
+        <FontAwesomeIcon icon={faUser} />
+        <span className="truncate">{email}</span>
       </button>
       <div className={`dropdown-profile ${isOpen ? "show" : ""}`}>
         <ul className="flex flex-col gap-4">

@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import authApi from "../../Api/authApi";
-import Carousel from "./Carousel";
-import MobileDisplay from "./MobileDisplay";
 import { useQuery } from "react-query";
 import Spinner from "../Spinner/Spinner";
+import NewsGrid from "../NewsGrid/NewsGrid";
+import SectionTitle from "../NewsGrid/SectionTitle";
 
 const fetchHomeHeadlines = async () => {
   return await authApi.get("/news/top_headlines", {
@@ -12,7 +12,7 @@ const fetchHomeHeadlines = async () => {
 };
 
 const HomeHeadlines = () => {
-  const { isLoading, data, isError, error, isFetching } = useQuery(
+  const { isLoading, data, isError } = useQuery(
     "home-headlines",
     fetchHomeHeadlines,
     {
@@ -30,20 +30,10 @@ const HomeHeadlines = () => {
     );
   if (data.data.articles.length === 0) return null;
   return (
-    <div
-      id="general-headlines-container"
-      className="flex flex-col overflow-x-hidden m-2"
-    >
-      <div id="companies-title" className="flex justify-center gap-2">
-        <span className="font-medium">GENERAL HEADLINES</span>
-      </div>
-      <div className="lg:flex hidden justify-center items-center m-8 overflow-x:hidden">
-        <Carousel articles={data.data.articles} />
-      </div>
-      <div className="lg:hidden flex justify-center items-center m-8 overflow-x:hidden">
-        <MobileDisplay articles={data.data.articles} />
-      </div>
-    </div>
+    <section className="page">
+      <SectionTitle eyebrow="Front page" title="The Nvizer Daily" />
+      <NewsGrid articles={data.data.articles} />
+    </section>
   );
 };
 
