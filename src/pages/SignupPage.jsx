@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import logo from "../images/logo.png";
+import hero from "../images/hero-signup.svg";
 import { useDispatch, useSelector } from "react-redux";
 import { oauthLogin, oauthSignup } from "../redux/actions/authActions";
 import { NavLink, useNavigate } from "react-router-dom";
@@ -153,8 +153,8 @@ const SignupPage = () => {
         </div>
         <div className="relative">
           <img
-            src={logo}
-            alt="logo"
+            src={hero}
+            alt=""
             className="hidden h-full w-[400px] object-cover md:block"
           />
         </div>

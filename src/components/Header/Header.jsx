@@ -6,7 +6,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import logo from "../../images/logo.png";
+import logo from "../../images/logo-mark.svg";
 import { useDispatch, useSelector } from "react-redux";
 import { faUser } from "@fortawesome/free-regular-svg-icons";
 import ProfileDropdown from "./ProfileDropdown";
@@ -29,7 +29,7 @@ function Header(props) {
         <img
           src={logo}
           alt="brand-logo"
-          className="h-11 w-11 rounded-xl object-cover"
+          className="h-11 w-11"
         />
         <span className="text-xl font-semibold font-display tracking-tight">Nvizer</span>
       </NavLink>
@@ -111,11 +111,11 @@ function Header(props) {
             id="brand"
             className="flex gap-2 items-center"
           >
-            {/* <img className="h-11 w-11 rounded-xl object-cover" /> */}
+            {/* <img className="h-11 w-11" /> */}
             <img
               src={logo}
               alt="brand-logo"
-              className="h-11 w-11 rounded-xl object-cover"
+              className="h-11 w-11"
             />
             <span className="text-xl font-semibold font-display tracking-tight">Nvizer</span>
           </NavLink>
