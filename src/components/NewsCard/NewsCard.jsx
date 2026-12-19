@@ -3,7 +3,9 @@ import { faStar as faRegularStar } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
 import { removeArticle, saveNews } from "../../redux/actions/newsActions";
+import ArticleReader from "../ArticleReader/ArticleReader";
 
 const formatDate = (value) =>
   new Date(value).toLocaleDateString(undefined, {
@@ -22,6 +24,18 @@ const NewsCard = ({ news, isFavourite = false, featured = false }) => {
   const [imageFailed, setImageFailed] = useState(false);
 
   const dispatch = useDispatch();
+
+  // the open article lives in history state, so the Back button closes it
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isReading = location.state?.reading === news.url;
+
+  const openReader = (e) => {
+    // ctrl/cmd/shift click still opens the original article in a new tab
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    navigate(location, { state: { reading: news.url } });
+  };
 
   const toggleSave = () => {
     let wasFav = isFav;
@@ -67,6 +81,7 @@ const NewsCard = ({ news, isFavourite = false, featured = false }) => {
             href={news.url}
             target="_blank"
             rel="noreferrer"
+            onClick={openReader}
             title={news.title}
             className="after:absolute after:inset-0"
           >
@@ -101,6 +116,16 @@ const NewsCard = ({ news, isFavourite = false, featured = false }) => {
             icon={isFav ? faStar : faRegularStar}
           />
         </button>
+      )}
+      {isReading && (
+        <ArticleReader
+          news={news}
+          date={formatDate(news.publishedAt)}
+          canSave={!!token}
+          isFav={isFav}
+          onToggleSave={toggleSave}
+          onClose={() => navigate(-1)}
+        />
       )}
     </article>
   );
