@@ -10,26 +10,26 @@ const NoSavedArticles = () => {
   };
 
   return (
-    <div className="flex items-center justify-center h-[calc(100vh-74px)]">
-      <div className="relative flex flex-col m-6 space-y-8 bg-white shadow-2xl rounded-2xl">
+    <div className="flex min-h-[calc(100vh-74px)] items-center justify-center px-4 py-8">
+      <div className="panel flex w-full max-w-md flex-col overflow-hidden">
         <div className="relative">
           <img
             src={nothing}
             alt="No Favourites"
-            className="w-full h-48 md:h-64 rounded-t-2xl object-cover"
+            className="h-48 w-full object-cover md:h-64"
           />
         </div>
-        <div className="flex flex-col justify-center p-8 md:p-14 text-center">
-          <span className="mb-3 text-4xl font-bold">No Favourites Yet</span>
-          <span className="font-light text-gray-400 mb-4">
+        <div className="flex flex-col justify-center p-6 text-center sm:p-10">
+          <span className="mb-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">No Favourites Yet</span>
+          <span className="mb-2 text-sm text-ink/60">
             You have not added any articles to your favourites yet.
           </span>
-          <p className="font-light text-gray-400 mb-8">
+          <p className="mb-8 text-sm text-ink/60">
             Start exploring and add some articles to your favourites!
           </p>
           <button
             onClick={goToHomePage}
-            className="w-full bg-black text-white p-2 rounded-lg mb-6 hover:bg-white hover:text-black hover:border hover:border-gray-300"
+            className="btn-primary w-full py-3"
           >
             Explore News!
           </button>

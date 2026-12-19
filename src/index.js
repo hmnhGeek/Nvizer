@@ -54,7 +54,7 @@ const queryClient = new QueryClient();
 
 root.render(
   <React.StrictMode>
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-orange-50 to-transparent">
+    <div className="min-h-screen bg-gradient-to-b from-white to-paper">
       <ReduxProvider>
         <TokenExpirationChecker minutes={1} />
         <QueryClientProvider client={queryClient}>

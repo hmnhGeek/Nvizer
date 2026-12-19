@@ -19,6 +19,12 @@ module.exports = {
       },
       colors: {
         primary: "#3238f2",
+        ink: "#151c2b",
+        paper: "#faf8f5",
+      },
+      boxShadow: {
+        card: "0 1px 2px rgba(21,28,43,.04), 0 8px 24px -12px rgba(21,28,43,.12)",
+        lift: "0 2px 4px rgba(21,28,43,.04), 0 24px 48px -20px rgba(21,28,43,.25)",
       },
       fontFamily: {
         display: ["Poppins", "sans-serif"],

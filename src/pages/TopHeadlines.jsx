@@ -6,9 +6,7 @@ const TopHeadlines = () => {
   return (
     <>
       <SecondaryHeader />
-      <div className="flex overflow-x-auto whitespace-nowrap">
-        <Outlet />
-      </div>
+      <Outlet />
     </>
   );
 };

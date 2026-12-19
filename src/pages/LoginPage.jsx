@@ -57,20 +57,20 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex items-center justify-center h-[calc(100vh-74px)]">
-      <div className="relative flex flex-col m-6 space-y-8 bg-white shadow-2xl rounded-2xl md:flex-row md:space-y-0">
-        <div className="flex flex-col justify-center p-8 md:p-14">
-          <span className="mb-3 text-4xl font-bold">Log In</span>
-          <span className="font-light text-gray-400 mb-8">
+    <div className="flex min-h-[calc(100vh-74px)] items-center justify-center px-4 py-8">
+      <div className="panel relative flex w-full max-w-md flex-col overflow-hidden md:max-w-4xl md:flex-row">
+        <div className="flex min-w-0 flex-1 flex-col justify-center p-6 sm:p-10 md:p-12">
+          <span className="mb-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Log In</span>
+          <span className="mb-8 text-sm text-ink/60">
             Welcome back! Please enter your credentials.
           </span>
           <form onSubmit={handleSubmit(login)} noValidate>
             <div className="py-1">
-              <span className="mb-2 text-md">Email</span>
+              <span className="text-sm font-medium">Email</span>
               <input
                 type="email"
                 id="email"
-                className="w-full p-2 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-500"
+                className="field mt-1.5"
                 placeholder="Enter your email"
                 {...register("email", {
                   required: "Email ID is required!",
@@ -81,9 +81,9 @@ const LoginPage = () => {
                 })}
               />
             </div>
-            <p className="mt-1 text-red-500">{errors?.email?.message}</p>
+            <p className="mt-1 text-sm text-red-600">{errors?.email?.message}</p>
             <div className="py-1">
-              <span className="mb-2 text-md">Password</span>
+              <span className="text-sm font-medium">Password</span>
               <input
                 type="password"
                 id="password"
@@ -113,21 +113,21 @@ const LoginPage = () => {
                   },
                 })}
                 placeholder="Enter your password"
-                className="w-full p-2 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-500"
+                className="field mt-1.5"
               />
-              <p className="mt-1 text-red-500">{errors?.password?.message}</p>
+              <p className="mt-1 text-sm text-red-600">{errors?.password?.message}</p>
             </div>
             <button
               disabled={isSubmitting}
-              className="w-full mt-3 disabled:opacity-50 bg-black text-white p-2 rounded-lg mb-6 hover:bg-white hover:text-black hover:border hover:border-gray-300"
+              className="btn-primary mb-6 mt-4 w-full py-3"
             >
               {!isSubmitting ? "Log In" : "Please wait..."}
             </button>
           </form>
-          <div className="text-center text-gray-400">
+          <div className="text-center text-sm text-ink/60">
             Don't have an account? &nbsp;
             <NavLink to={"/signup"}>
-              <span className="font-bold text-black">Sign up for free</span>
+              <span className="font-semibold text-primary">Sign up for free</span>
             </NavLink>
           </div>
         </div>
@@ -135,7 +135,7 @@ const LoginPage = () => {
           <img
             src={logo}
             alt="logo"
-            className="w-[400px] h-full hidden rounded-r-2xl md:block object-cover"
+            className="hidden h-full w-[400px] object-cover md:block"
           />
         </div>
       </div>

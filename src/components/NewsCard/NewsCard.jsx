@@ -5,31 +5,23 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { removeArticle, saveNews } from "../../redux/actions/newsActions";
 
-const NewsCard = ({ news, onHover, onLeave, isFavourite = false }) => {
+const formatDate = (value) =>
+  new Date(value).toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+const NewsCard = ({ news, isFavourite = false, featured = false }) => {
   const token = useSelector((state) => state.auth.token);
   const email = useSelector((state) => state.auth.username);
 
   // update the isFav as soon as it changes
   const [isFav, setIsFav] = useState(isFavourite);
   useEffect(() => setIsFav(isFavourite), [isFavourite]);
+  const [imageFailed, setImageFailed] = useState(false);
 
   const dispatch = useDispatch();
-
-  const truncateText = (text, maxLength) => {
-    if (text.length > maxLength) {
-      return text.slice(0, maxLength) + "...";
-    }
-    return text;
-  };
-
-  const formatDescription = (description, maxLines) => {
-    const lines = description.split("\n");
-    const truncated = lines.slice(0, maxLines).join("\n");
-    if (lines.length > maxLines) {
-      return truncated + "...";
-    }
-    return truncated;
-  };
 
   const toggleSave = () => {
     let wasFav = isFav;
@@ -40,59 +32,77 @@ const NewsCard = ({ news, onHover, onLeave, isFavourite = false }) => {
   };
 
   return (
-    <div
-      className="max-w-sm rounded overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 m-2"
-      onMouseEnter={onHover}
-      onMouseLeave={onLeave}
-      style={{ height: "22.75rem" }} // Set a fixed height
+    <article
+      className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-ink/5 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift ${
+        featured ? "lg:grid lg:grid-cols-5" : ""
+      }`}
     >
-      <div className="relative">
-        <img
-          className="w-full h-48 object-cover"
-          src={news.image}
-          alt={news.title}
-        />
-        <span className="absolute top-2 right-2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded">
-          {news.source.name}
-        </span>
-        {token && (
-          <span
-            className={`absolute top-2 left-2 cursor-pointer text-yellow-500 bg-black text-lg rounded-full py-2 px-3`}
-          >
-            <FontAwesomeIcon
-              icon={isFav ? faStar : faRegularStar}
-              onClick={toggleSave}
-            />
-          </span>
+      <div
+        className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-ink to-primary/60 ${
+          featured ? "lg:col-span-3 lg:aspect-auto lg:min-h-[24rem]" : ""
+        }`}
+      >
+        {news.image && !imageFailed && (
+          <img
+            className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            src={news.image}
+            alt=""
+            onError={() => setImageFailed(true)}
+          />
         )}
       </div>
       <div
-        onClick={() => window.open(news.url, "_blank")}
-        className="p-4 cursor-pointer"
+        className={`flex min-w-0 flex-1 flex-col p-5 ${
+          featured ? "lg:col-span-2 lg:justify-center lg:p-10" : ""
+        }`}
       >
-        <h2
-          className="font-bold text-xl mb-2 overflow-hidden whitespace-nowrap"
-          title={news.title}
+        <span className="eyebrow truncate">{news.source.name}</span>
+        <h3
+          className={`mt-2 break-words font-semibold leading-snug line-clamp-3 ${
+            featured ? "text-xl sm:text-2xl lg:text-3xl lg:line-clamp-4" : "text-lg"
+          }`}
         >
-          {truncateText(news.title, 50)}
-        </h2>
+          {/* the ::after overlay makes the whole card clickable */}
+          <a
+            href={news.url}
+            target="_blank"
+            rel="noreferrer"
+            title={news.title}
+            className="after:absolute after:inset-0"
+          >
+            {news.title}
+          </a>
+        </h3>
         <p
-          className="text-gray-700 text-base overflow-hidden"
-          style={{
-            maxHeight: "4.5em",
-            lineHeight: "1.5em",
-            whiteSpace: "pre-line",
-          }}
+          className={`mt-3 break-words text-sm leading-relaxed text-ink/60 line-clamp-3 ${
+            featured ? "lg:text-base" : ""
+          }`}
         >
-          {formatDescription(news.description, 3)}
+          {news.description}
         </p>
-        <div className="mt-4 text-right">
-          <span className="text-gray-600 text-sm">
-            {new Date(news.publishedAt).toLocaleDateString()}
-          </span>
-        </div>
+        <time
+          className={`mt-auto pt-4 text-xs text-ink/45 ${
+            featured ? "lg:mt-4" : ""
+          }`}
+        >
+          {formatDate(news.publishedAt)}
+        </time>
       </div>
-    </div>
+      {token && (
+        <button
+          type="button"
+          onClick={toggleSave}
+          aria-label={isFav ? "Remove from saved articles" : "Save article"}
+          aria-pressed={!!isFav}
+          className="absolute right-3 top-3 z-[1] flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow backdrop-blur transition hover:scale-110"
+        >
+          <FontAwesomeIcon
+            className={isFav ? "text-amber-500" : ""}
+            icon={isFav ? faStar : faRegularStar}
+          />
+        </button>
+      )}
+    </article>
   );
 };
 

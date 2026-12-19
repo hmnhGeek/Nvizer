@@ -22,20 +22,22 @@ function Header(props) {
   const dispatch = useDispatch();
 
   return (
-    <nav className="p-3 flex bg-white justify-between items-center">
+    <>
+    <header className="sticky top-0 z-20 border-b border-ink/5 bg-white/85 backdrop-blur">
+    <nav className="page flex h-[73px] items-center justify-between gap-4">
       <NavLink to="/" id="brand" className="flex gap-2 items-center">
         <img
           src={logo}
           alt="brand-logo"
-          className="object-cover max-w-12 max-h-12"
+          className="h-11 w-11 rounded-xl object-cover"
         />
-        <span className="text-lg font-medium font-display">Nvizer</span>
+        <span className="text-xl font-semibold font-display tracking-tight">Nvizer</span>
       </NavLink>
-      <div className="hidden md:flex gap-12">
+      <div className="hidden md:flex gap-8">
         <NavLink
           to="/"
           className={({ isActive }) =>
-            `font-medium ${isActive ? "text-primary" : ""} hover:text-primary`
+            `nav-link ${isActive ? "!text-primary" : ""}`
           }
         >
           Home
@@ -43,9 +45,7 @@ function Header(props) {
         <NavLink
           to="/top-headlines/general"
           className={() =>
-            `font-medium ${
-              isTopHeadlinesActive ? "text-primary" : ""
-            } hover:text-primary`
+            `nav-link ${isTopHeadlinesActive ? "!text-primary" : ""}`
           }
         >
           Top Headlines
@@ -54,7 +54,7 @@ function Header(props) {
           <NavLink
             to="/favourites"
             className={({ isActive }) =>
-              `font-medium ${isActive ? "text-primary" : ""} hover:text-primary`
+              `nav-link ${isActive ? "!text-primary" : ""}`
             }
           >
             Saved Articles
@@ -63,7 +63,7 @@ function Header(props) {
         {/* <NavLink
           to="/weather"
           className={({ isActive }) =>
-            `font-medium ${isActive ? "text-primary" : ""} hover:text-primary`
+            `nav-link ${isActive ? "!text-primary" : ""}`
           }
         >
           Weather
@@ -74,28 +74,36 @@ function Header(props) {
           <>
             <button
               onClick={() => navigate("/login")}
-              className="hidden md:flex gap-2 items-center border border-gray-400 px-6 py-2 rounded-lg hover:border-gray-600"
+              className="btn-secondary !hidden md:!inline-flex"
             >
               Login
             </button>
             <button
               onClick={() => navigate("/signup")}
-              className="hidden md:flex gap-2 items-center border border-gray-400 px-6 py-2 rounded-lg hover:border-gray-600"
+              className="btn-primary !hidden md:!inline-flex"
             >
               Sign Up
             </button>
           </>
         ) : (
-          <div className="hidden md:block gap-2 px-6">
+          <div className="hidden md:block min-w-0">
             <ProfileDropdown />
           </div>
         )}
       </div>
-      <button className="flex md:hidden" onClick={() => setHamMenu("")}>
+      <button
+        className="flex h-10 w-10 items-center justify-center md:hidden"
+        aria-label="Open menu"
+        onClick={() => setHamMenu("")}
+      >
         <FontAwesomeIcon className="text-gray-600" icon={faBars} />
       </button>
+    </nav>
+    </header>
 
-      <div className={`fixed z-10 md:hidden ${hamMenu} bg-white inset-0 p-3`}>
+      <div
+        className={`fixed inset-0 z-30 overflow-y-auto bg-white p-4 md:hidden ${hamMenu}`}
+      >
         <div className="flex justify-between">
           <NavLink
             to="/"
@@ -103,13 +111,13 @@ function Header(props) {
             id="brand"
             className="flex gap-2 items-center"
           >
-            {/* <img className="object-cover max-w-12 max-h-12" /> */}
+            {/* <img className="h-11 w-11 rounded-xl object-cover" /> */}
             <img
               src={logo}
               alt="brand-logo"
-              className="object-cover max-w-12 max-h-12"
+              className="h-11 w-11 rounded-xl object-cover"
             />
-            <span className="text-lg font-medium font-display">Nvizer</span>
+            <span className="text-xl font-semibold font-display tracking-tight">Nvizer</span>
           </NavLink>
           <button
             className="flex md:hidden"
@@ -187,7 +195,8 @@ function Header(props) {
         {token && (
           <div>
             <div className="mt-2 w-full flex gap-2 items-center px-6 py-4 rounded-lg hover:bg-gray-50">
-              <FontAwesomeIcon icon={faUser} /> &nbsp; {email}
+              <FontAwesomeIcon icon={faUser} /> &nbsp;
+              <span className="min-w-0 break-all">{email}</span>
             </div>
             <div className="mt-6 px-6 w-full flex gap-0 items-center rounded-lg hover:bg-gray-50">
               <button
@@ -203,7 +212,7 @@ function Header(props) {
           </div>
         )}
       </div>
-    </nav>
+    </>
   );
 }
 

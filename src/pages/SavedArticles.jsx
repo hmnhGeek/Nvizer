@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { getSavedArticles } from "../redux/actions/newsActions";
 import NewsCard from "../components/NewsCard/NewsCard";
+import SectionTitle from "../components/NewsGrid/SectionTitle";
 import NoSavedArticles from "../components/NoSavedArticles/NoSavedArticles";
 
 const SavedArticles = () => {
@@ -22,25 +23,16 @@ const SavedArticles = () => {
 
   if (saved && saved.length > 0)
     return (
-      <div
-        id="general-headlines-container"
-        className="flex flex-col overflow-x-hidden m-2"
-      >
-        <div id="companies-title" className="flex justify-center gap-2 mt-5">
-          <span className="font-medium">SAVED ARTICLES</span>
-        </div>
-        <div className="flex flex-wrap justify-center items-center m-8 overflow-x:hidden">
-          {saved.map((news, index) => (
-            <div key={news?._id}>
-              <NewsCard
-                news={news.article}
-                className="sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/6"
-                isFavourite={true}
-              />
+      <section className="page">
+        <SectionTitle eyebrow="Your library" title="Saved articles" />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+          {saved.map((news) => (
+            <div key={news?._id} className="min-w-0">
+              <NewsCard news={news.article} isFavourite={true} />
             </div>
           ))}
         </div>
-      </div>
+      </section>
     );
 
   return <NoSavedArticles />;
