@@ -57,7 +57,7 @@ const ArticleReader = ({ news, date, canSave, isFav, onToggleSave, onClose }) =>
       }}
       // a click on the dimmed backdrop lands on the dialog element itself
       onClick={(e) => e.target === e.currentTarget && close()}
-      className={`m-0 ml-auto h-[100dvh] max-h-none w-full max-w-full bg-paper p-0 text-ink backdrop:bg-ink/60 backdrop:backdrop-blur-sm sm:max-w-2xl sm:shadow-lift ${
+      className={`m-0 ml-auto h-[100dvh] max-h-none w-full max-w-full bg-paper p-0 text-ink backdrop:bg-night/60 dark:backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-w-2xl sm:shadow-lift ${
         closing ? "motion-safe:animate-slide-out" : "motion-safe:animate-slide-in"
       }`}
     >
@@ -83,7 +83,7 @@ const ArticleReader = ({ news, date, canSave, isFav, onToggleSave, onClose }) =>
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain">
           <article className="mx-auto max-w-xl break-words px-5 py-8 sm:px-8">
-            <p className="eyebrow border-b-4 border-double border-ink/80 pb-3 text-center">
+            <p className="eyebrow border-b-4 border-double border-ink/80 dark:border-primary/60 pb-3 text-center">
               {news.source.name}
             </p>
             <h2 id="reader-title" className="mt-6 text-center font-news text-3xl font-black leading-[1.15] sm:text-4xl">

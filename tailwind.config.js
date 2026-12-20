@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{html,js,jsx}"],
+  darkMode: "class",
   theme: {
     extend: {
       animation: {
@@ -32,9 +33,13 @@ module.exports = {
         },
       },
       colors: {
-        primary: "#3238f2",
-        ink: "#151c2b",
-        paper: "#faf8f5",
+        // these follow the theme; the values are in src/index.css
+        primary: "rgb(var(--primary) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        // stays dark in both themes
+        night: "#151c2b",
       },
       boxShadow: {
         card: "0 1px 2px rgba(21,28,43,.04), 0 8px 24px -12px rgba(21,28,43,.12)",

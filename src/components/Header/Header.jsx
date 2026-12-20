@@ -6,7 +6,8 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import logo from "../../images/logo-mark.svg";
+import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import { useDispatch, useSelector } from "react-redux";
 import { faUser } from "@fortawesome/free-regular-svg-icons";
 import ProfileDropdown from "./ProfileDropdown";
@@ -23,14 +24,10 @@ function Header(props) {
 
   return (
     <>
-    <header className="sticky top-0 z-20 border-b border-ink/5 bg-white/85 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-ink/5 bg-surface/85 backdrop-blur">
     <nav className="page flex h-[73px] items-center justify-between gap-4">
       <NavLink to="/" id="brand" className="flex gap-2 items-center">
-        <img
-          src={logo}
-          alt="brand-logo"
-          className="h-11 w-11"
-        />
+        <Logo />
         <span className="text-xl font-semibold font-display tracking-tight">Nvizer</span>
       </NavLink>
       <div className="hidden md:flex gap-8">
@@ -77,7 +74,8 @@ function Header(props) {
           Weather
         </NavLink> */}
       </div>
-      <div className="flex gap-2">
+      <div className="ml-auto flex items-center gap-2 md:ml-0">
+        <ThemeToggle />
         {!token ? (
           <>
             <button
@@ -104,13 +102,13 @@ function Header(props) {
         aria-label="Open menu"
         onClick={() => setHamMenu("")}
       >
-        <FontAwesomeIcon className="text-gray-600" icon={faBars} />
+        <FontAwesomeIcon className="text-ink/70" icon={faBars} />
       </button>
     </nav>
     </header>
 
       <div
-        className={`fixed inset-0 z-30 overflow-y-auto bg-white p-4 md:hidden ${hamMenu}`}
+        className={`fixed inset-0 z-30 overflow-y-auto bg-surface p-4 md:hidden ${hamMenu}`}
       >
         <div className="flex justify-between">
           <NavLink
@@ -120,18 +118,14 @@ function Header(props) {
             className="flex gap-2 items-center"
           >
             {/* <img className="h-11 w-11" /> */}
-            <img
-              src={logo}
-              alt="brand-logo"
-              className="h-11 w-11"
-            />
+            <Logo />
             <span className="text-xl font-semibold font-display tracking-tight">Nvizer</span>
           </NavLink>
           <button
             className="flex md:hidden"
             onClick={() => setHamMenu("hidden")}
           >
-            <FontAwesomeIcon className="text-gray-600" icon={faXmark} />
+            <FontAwesomeIcon className="text-ink/70" icon={faXmark} />
           </button>
         </div>
         <div className="mt-6">
@@ -141,7 +135,7 @@ function Header(props) {
             className={({ isActive }) =>
               `font-medium m-3 p-3 ${
                 isActive ? "text-primary" : ""
-              } hover:bg-gray-50 block rounded-lg`
+              } hover:bg-ink/5 block rounded-lg`
             }
           >
             Home
@@ -152,7 +146,7 @@ function Header(props) {
             className={() =>
               `font-medium m-3 p-3 ${
                 isTopHeadlinesActive ? "text-primary" : ""
-              } hover:bg-gray-50 block rounded-lg`
+              } hover:bg-ink/5 block rounded-lg`
             }
           >
             Top Headlines
@@ -164,7 +158,7 @@ function Header(props) {
               className={({ isActive }) =>
                 `font-medium m-3 p-3 ${
                   isActive ? "text-primary" : ""
-                } hover:bg-gray-50 block rounded-lg`
+                } hover:bg-ink/5 block rounded-lg`
               }
             >
               Saved Articles
@@ -176,26 +170,26 @@ function Header(props) {
             className={({ isActive }) =>
               `font-medium m-3 p-3 ${
                 isActive ? "text-primary" : ""
-              } hover:bg-gray-50 block rounded-lg`
+              } hover:bg-ink/5 block rounded-lg`
             }
           >
             About
           </NavLink>
           {/* <a
             href="#"
-            className="font-medium m-3 p-3 hover:bg-gray-50 block rounded-lg"
+            className="font-medium m-3 p-3 hover:bg-ink/5 block rounded-lg"
           >
             Weather
           </a> */}
         </div>
-        <div className="h-[1px] bg-gray-300"></div>
+        <div className="h-[1px] bg-ink/15"></div>
         {!token && (
           <button
             onClick={() => {
               navigate("/login");
               setHamMenu("hidden");
             }}
-            className="mt-6 w-full flex gap-2 items-center px-6 py-4 rounded-lg hover:bg-gray-50"
+            className="mt-6 w-full flex gap-2 items-center px-6 py-4 rounded-lg hover:bg-ink/5"
           >
             Login
           </button>
@@ -206,24 +200,24 @@ function Header(props) {
               navigate("/signup");
               setHamMenu("hidden");
             }}
-            className="mt-2 w-full flex gap-2 items-center px-6 py-4 rounded-lg hover:bg-gray-50"
+            className="mt-2 w-full flex gap-2 items-center px-6 py-4 rounded-lg hover:bg-ink/5"
           >
             Sign Up
           </button>
         )}
         {token && (
           <div>
-            <div className="mt-2 w-full flex gap-2 items-center px-6 py-4 rounded-lg hover:bg-gray-50">
+            <div className="mt-2 w-full flex gap-2 items-center px-6 py-4 rounded-lg hover:bg-ink/5">
               <FontAwesomeIcon icon={faUser} /> &nbsp;
               <span className="min-w-0 break-all">{email}</span>
             </div>
-            <div className="mt-6 px-6 w-full flex gap-0 items-center rounded-lg hover:bg-gray-50">
+            <div className="mt-6 px-6 w-full flex gap-0 items-center rounded-lg hover:bg-ink/5">
               <button
                 onClick={() => {
                   dispatch(oauthLogout(token));
                   setHamMenu("hidden");
                 }}
-                className="w-full flex gap-2 items-center rounded-lg hover:bg-gray-50 hover:text-red-600"
+                className="w-full flex gap-2 items-center rounded-lg hover:bg-ink/5 hover:text-red-600"
               >
                 <FontAwesomeIcon icon={faRightFromBracket} /> &nbsp; Logout
               </button>

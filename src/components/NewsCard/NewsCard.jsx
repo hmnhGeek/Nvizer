@@ -80,7 +80,7 @@ const NewsCard = ({ news, isFavourite = false, variant = "column" }) => {
       {style.image && news.image && !imageFailed && (
         <div className={`mb-4 overflow-hidden bg-ink/5 ${style.image}`}>
           <img
-            className={`h-full w-full object-cover grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0 ${
+            className={`h-full w-full object-cover grayscale-[35%] transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0 dark:brightness-[.85] dark:group-hover:brightness-110 ${
               imageLoaded ? "opacity-100" : "opacity-0"
             }`}
             onLoad={() => setImageLoaded(true)}
@@ -120,7 +120,7 @@ const NewsCard = ({ news, isFavourite = false, variant = "column" }) => {
           onClick={toggleSave}
           aria-label={isFav ? "Remove from saved articles" : "Save article"}
           aria-pressed={!!isFav}
-          className={`absolute z-[1] flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow transition hover:scale-110 ${
+          className={`absolute z-[1] flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-ink shadow transition hover:scale-110 ${
             variant === "brief" ? "right-0 top-4" : "right-2 top-2"
           }`}
         >
