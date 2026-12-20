@@ -6,7 +6,14 @@ import { Toaster } from "react-hot-toast";
 const Layout = () => {
   return (
     <>
-      <Toaster />
+      <Toaster
+        toastOptions={{
+          style: {
+            background: "rgb(var(--surface))",
+            color: "rgb(var(--ink))",
+          },
+        }}
+      />
       <Header />
       <Outlet />
     </>

@@ -13,7 +13,8 @@ const NewsSearchBar = (props) => {
     clearSearchSetter,
   } = props;
 
-  const beginSearch = () => {
+  const beginSearch = (e) => {
+    e.preventDefault(); // stay on the page instead of reloading it
     clearSearchSetter(false);
 
     if (searchValue.trim() !== "") {
@@ -56,7 +57,10 @@ const NewsSearchBar = (props) => {
   ]);
 
   return (
-    <div className="flex items-center gap-2 rounded-full border border-ink/10 bg-white p-1.5 pl-5 shadow-card transition focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
+    <form
+      role="search"
+      onSubmit={beginSearch}
+      className="flex items-center gap-2 rounded-full border border-ink/10 bg-surface p-1.5 pl-5 shadow-card transition focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
       <FontAwesomeIcon className="text-ink/40" icon={faMagnifyingGlass} />
       <input
         type="text"
@@ -66,10 +70,10 @@ const NewsSearchBar = (props) => {
         value={searchValue}
         onChange={(e) => setSearchValue(e.target.value)}
       />
-      <button onClick={beginSearch} className="btn-primary">
+      <button type="submit" className="btn-primary">
         Search
       </button>
-    </div>
+    </form>
   );
 };
 
